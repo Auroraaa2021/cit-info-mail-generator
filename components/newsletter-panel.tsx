@@ -77,6 +77,24 @@ export function NewsletterPanel({
     }
   }
 
+  async function saveToDrafts() {
+    const address = finalAddress
+      .split(";")
+      .map((item) => item.trim())
+      .filter(Boolean)
+      .join("; ")
+
+    setSending(true)
+    try {
+      const { response, data } = await postJson("/api/save-draft", { sheetUrl, cutoffDate, recipients: address })
+      alert(response.ok ? `Draft saved to your "${data.mailbox}" folder.` : data.error)
+    } catch (error) {
+      alert((error as Error).message)
+    } finally {
+      setSending(false)
+    }
+  }
+
   async function sendNewsletter() {
     const addresses = finalAddress
       .split(";")
@@ -148,6 +166,19 @@ export function NewsletterPanel({
 
           <button type="button" onClick={sendTest} disabled={sending}>
             Send Test Email
+          </button>
+
+          <hr />
+
+          <h3>Save as Draft</h3>
+
+          <p>
+            Save the generated Email to the Drafts folder of your mailbox (IMAP, mail.cit.tum.de). Addresses entered
+            under Final Send below are added as recipients.
+          </p>
+
+          <button type="button" onClick={saveToDrafts} disabled={sending}>
+            Save to Drafts
           </button>
 
           <hr />
