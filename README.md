@@ -117,9 +117,20 @@ The **Login** section appears after the newsletter has loaded. Emails go out thr
 
 | Field | What to enter |
 |-------|---------------|
+| Email configuration | Your mail service. Sets the IMAP server used for **Save as Draft** (see the table below). |
+| IMAP Server / Port | Only shown for **Other mail service**. Both are required, e.g. `imap.example.com` and `993`. |
 | Email | An email address that belongs to your account, e.g. `max.mustermann@tum.de`. Used as the sender. |
 | Password | Your mail password (for CIT: your CIT password) |
 | Username (optional) | Only needed if your server doesn't accept the email address as login. For the CIT server, enter your CIT login **without** `@cit.tum.de`, e.g. `musterma`. Leave empty to log in with the email address. |
+
+Available email configurations:
+
+| Configuration | IMAP server | Port |
+|---------------|-------------|------|
+| TUM Exchange (default) | `xmail.mwn.de` | `993` (TLS) |
+| CIT Mail | `mail.cit.tum.de` | `993` (TLS) |
+| Mathematics Mail | `mail.ma.tum.de` | `993` (TLS) |
+| Other mail service | entered by you | entered by you (TLS) |
 
 The app checks your login against the mail server. If it succeeds, you stay logged in for 8 hours or until you click **Log out**.
 
@@ -133,13 +144,7 @@ For more on your CIT mail account (login, password, addresses), see the [CIT-Mai
 2. Click **Save to Drafts**. The app loads the latest version of the sheet and saves the newsletter to the **Drafts** folder of your mailbox via IMAP.
 3. The draft has the spreadsheet title as subject, the full newsletter as body, and **no recipients**. Open it in your mail client (e.g. Outlook, Thunderbird or webmail), add recipients or edit it, and send it from there if you prefer.
 
-The draft uses the same username and password as the **Login** step, so you don't need to enter anything else. The app connects to the LRZ mail server:
-
-| Setting | Value |
-|---------|-------|
-| Server | `xmail.mwn.de` |
-| Port / security | IMAP `993` over TLS |
-| Authentication | Password (normal) |
+The draft uses the same username and password as the **Login** step, so you don't need to enter anything else. It connects to the IMAP server of the **Email configuration** you chose at login, over TLS with password authentication. To use a different server, log out and log in again with another configuration.
 
 The app looks for the mailbox's special Drafts folder first, then a folder named `Drafts` or `Entwürfe`. For the official IMAP settings, see the LRZ page [Mailservice für Beschäftigte und Studierende der TU München](https://doku.lrz.de/mailservice-fuer-beschaeftigte-und-studierende-der-tu-muenchen-4427202.html).
 
@@ -194,7 +199,7 @@ The HTML uses inline styles, so it displays correctly in Outlook, Thunderbird, A
 | *Share this Google Sheet with cit-infomail-reader@… as Viewer* | The sheet is not shared with the service account. See [section 2](#2-sharing-the-sheet-with-the-app). |
 | *Unable to parse range* / tab not found | A tab is missing or misspelled. It must be exactly `email` and `content`. |
 | *SMTP login failed* | Wrong password, or your server doesn't accept the email address as login. Fill in **Username**, e.g. the CIT login **without** `@cit.tum.de`. |
-| *Could not save the draft via IMAP (xmail.mwn.de:993)* | The mail server rejected your login for IMAP. Check your username and password, or log out and log in again with your **Username** filled in. See the [LRZ mail settings](https://doku.lrz.de/mailservice-fuer-beschaeftigte-und-studierende-der-tu-muenchen-4427202.html). |
+| *Could not save the draft via IMAP (server:port)* | The mail server rejected your login for IMAP. Check that the **Email configuration** matches your mailbox and that your username and password are correct, or log out and log in again with your **Username** filled in. See the [LRZ mail settings](https://doku.lrz.de/mailservice-fuer-beschaeftigte-und-studierende-der-tu-muenchen-4427202.html). |
 | *Sender address rejected: not owned by user* | Your **Email** doesn't belong to your account. Use your official TUM/CIT address. |
 | *Invalid Email address* | One of the test or broadcast addresses is malformed. Separate multiple addresses with `;`. |
 | An entry is missing | Column A (Category) is empty for that row. |
@@ -215,6 +220,7 @@ Built with Next.js (App Router), `@googleapis/sheets`, `nodemailer` and `imapflo
 | `components/smtp-login.tsx` | SMTP login form |
 | `lib/newsletter.ts` | Reads the sheet (with formatting), sorts entries, builds the email HTML |
 | `lib/mailer.ts` | SMTP transport, login check and sending |
+| `lib/mail-providers.ts` | Email configurations (IMAP servers) and validation of custom servers |
 | `lib/imap.ts` | IMAP connection, Drafts folder lookup and saving the draft |
 | `lib/smtp-session.ts` | Encrypted session cookie for SMTP credentials |
 | `app/api/load` | `POST` → loads and renders the newsletter |
@@ -232,7 +238,7 @@ Built with Next.js (App Router), `@googleapis/sheets`, `nodemailer` and `imapflo
 | `SMTP_HOST` | SMTP server, e.g. `postout.lrz.de` |
 | `SMTP_PORT` | Optional, default `465` |
 | `SMTP_SECURE` | Optional, default `true` |
-| `IMAP_HOST` | Optional, default `xmail.mwn.de` ([LRZ settings](https://doku.lrz.de/mailservice-fuer-beschaeftigte-und-studierende-der-tu-muenchen-4427202.html)) |
+| `IMAP_HOST` | Optional fallback when a session has no email configuration, default `xmail.mwn.de` ([LRZ settings](https://doku.lrz.de/mailservice-fuer-beschaeftigte-und-studierende-der-tu-muenchen-4427202.html)) |
 | `IMAP_PORT` | Optional, default `993` (TLS) |
 | `SESSION_SECRET` | Random string used to encrypt the SMTP session cookie |
 
