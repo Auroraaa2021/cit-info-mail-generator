@@ -1,9 +1,15 @@
+import { resolveImapServer } from "@/lib/mail-providers"
 import { verifySmtpLogin } from "@/lib/mailer"
 import { clearSmtpSession, setSmtpSession } from "@/lib/smtp-session"
 
 export async function POST(request: Request) {
   try {
-    const { user, pass, from } = await request.json()
+    const { user, pass, from, provider, imapHost, imapPort } = await request.json()
+
+    const imapServer = resolveImapServer(provider, imapHost, imapPort)
+    if ("error" in imapServer) {
+      return Response.json({ error: imapServer.error }, { status: 400 })
+    }
 
     if (typeof from !== "string" || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(from.trim())) {
       return Response.json({ error: "Please enter a valid email address." }, { status: 400 })
@@ -17,7 +23,7 @@ export async function POST(request: Request) {
       return Response.json({ error: "Invalid SMTP username." }, { status: 400 })
     }
 
-    const credentials = { user: user?.trim() || from.trim(), pass, from: from.trim() }
+    const credentials = { user: user?.trim() || from.trim(), pass, from: from.trim(), ...imapServer }
 
     try {
       await verifySmtpLogin(credentials)

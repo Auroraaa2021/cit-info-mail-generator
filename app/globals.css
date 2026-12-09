@@ -18,13 +18,20 @@ body {
   margin-bottom: 20px;
 }
 
-input {
+input,
+select {
   width: 100%;
   box-sizing: border-box;
   padding: 10px;
   font-size: 15px;
   margin-top: 6px;
   margin-bottom: 14px;
+}
+
+.imap-custom {
+  display: grid;
+  grid-template-columns: 1fr 120px;
+  gap: 12px;
 }
 
   .cutoff-filter {
