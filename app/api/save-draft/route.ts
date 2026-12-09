@@ -11,16 +11,10 @@ export async function POST(request: Request) {
       return Response.json({ error: "Please log in with your SMTP account first." }, { status: 401 })
     }
 
-    const { sheetUrl, recipients: rawRecipients, cutoffDate, imapUser, imapPassword } = await request.json()
+    const { sheetUrl, recipients: rawRecipients, cutoffDate } = await request.json()
 
     if (!sheetUrl) {
       return Response.json({ error: "Google Sheet URL is required." }, { status: 400 })
-    }
-
-    const lrzUser = typeof imapUser === "string" ? imapUser.trim() : ""
-    const lrzPassword = typeof imapPassword === "string" ? imapPassword : ""
-    if (!lrzUser || !lrzPassword || lrzUser.length > 100 || lrzPassword.length > 500) {
-      return Response.json({ error: "Enter your TUM-LRZ-Kennung and password." }, { status: 400 })
     }
 
     const recipients = String(rawRecipients ?? "")
@@ -42,7 +36,7 @@ export async function POST(request: Request) {
     try {
       const { mailbox } = await saveDraft({
         credentials,
-        imapAuth: { user: lrzUser, pass: lrzPassword },
+        imapAuth: { user: credentials.user, pass: credentials.pass },
         subject: newsletter.emailTitle,
         html: newsletter.html,
         recipients,
@@ -51,7 +45,7 @@ export async function POST(request: Request) {
     } catch (error) {
       console.error(error)
       return Response.json(
-        { error: `Could not save the draft via IMAP (${IMAP_HOST}:993). Check your TUM-LRZ-Kennung and password.` },
+        { error: `Could not save the draft via IMAP (${IMAP_HOST}:993). Check that your login username and password are valid for this mailbox.` },
         { status: 502 },
       )
     }

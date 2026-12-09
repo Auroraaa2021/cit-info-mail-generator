@@ -50,8 +50,6 @@ export function NewsletterPanel({
   const [testAddress, setTestAddress] = useState("")
   const [finalAddress, setFinalAddress] = useState("")
   const [sending, setSending] = useState(false)
-  const [imapUser, setImapUser] = useState("")
-  const [imapPassword, setImapPassword] = useState("")
 
   async function sendTest() {
     const addresses = testAddress
@@ -86,19 +84,12 @@ export function NewsletterPanel({
       .filter(Boolean)
       .join("; ")
 
-    if (!imapUser.trim() || !imapPassword) {
-      alert("Enter your TUM-LRZ-Kennung and password.")
-      return
-    }
-
     setSending(true)
     try {
       const { response, data } = await postJson("/api/save-draft", {
         sheetUrl,
         cutoffDate,
         recipients: address,
-        imapUser: imapUser.trim(),
-        imapPassword,
       })
       alert(response.ok ? `Draft saved to your "${data.mailbox}" folder.` : data.error)
     } catch (error) {
@@ -162,6 +153,19 @@ export function NewsletterPanel({
         <>
           <hr />
 
+          <h3>Save as Draft</h3>
+
+          <p>
+            Save the generated Email to the Drafts folder of your mailbox using your login above. Addresses entered
+            under Final Send below are added as recipients.
+          </p>
+
+          <button type="button" onClick={saveToDrafts} disabled={sending}>
+            Save to Drafts
+          </button>
+
+          <hr />
+
           <h3>Test Email</h3>
 
           <label htmlFor="testAddress" className="sr-only">
@@ -179,39 +183,6 @@ export function NewsletterPanel({
 
           <button type="button" onClick={sendTest} disabled={sending}>
             Send Test Email
-          </button>
-
-          <hr />
-
-          <h3>Save as Draft</h3>
-
-          <p>
-            Save the generated Email to the Drafts folder of your TUM mailbox (IMAP, xmail.mwn.de). Log in with your
-            TUM-LRZ-Kennung; the password is used once and not stored. Addresses entered under Final Send below are
-            added as recipients.
-          </p>
-
-          <label htmlFor="imapUser">TUM-LRZ-Kennung</label>
-          <input
-            id="imapUser"
-            type="text"
-            autoComplete="username"
-            placeholder="ab12cde"
-            value={imapUser}
-            onChange={(event) => setImapUser(event.target.value)}
-          />
-
-          <label htmlFor="imapPassword">Password</label>
-          <input
-            id="imapPassword"
-            type="password"
-            autoComplete="current-password"
-            value={imapPassword}
-            onChange={(event) => setImapPassword(event.target.value)}
-          />
-
-          <button type="button" onClick={saveToDrafts} disabled={sending}>
-            Save to Drafts
           </button>
 
           <hr />
