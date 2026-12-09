@@ -3,7 +3,7 @@ import { ImapFlow } from "imapflow"
 import nodemailer from "nodemailer"
 import type { SmtpCredentials } from "@/lib/smtp-session"
 
-const IMAP_HOST = process.env.IMAP_HOST || "mail.cit.tum.de"
+export const IMAP_HOST = process.env.IMAP_HOST || "xmail.mwn.de"
 const IMAP_PORT = Number(process.env.IMAP_PORT || 993)
 
 async function buildMimeMessage({
@@ -39,11 +39,13 @@ async function findDraftsMailbox(client: ImapFlow) {
 
 export async function saveDraft({
   credentials,
+  imapAuth,
   subject,
   html,
   recipients = [],
 }: {
   credentials: SmtpCredentials
+  imapAuth: { user: string; pass: string }
   subject: string
   html: string
   recipients?: string[]
@@ -52,7 +54,7 @@ export async function saveDraft({
     host: IMAP_HOST,
     port: IMAP_PORT,
     secure: true,
-    auth: { user: credentials.user, pass: credentials.pass },
+    auth: { user: imapAuth.user, pass: imapAuth.pass },
     logger: false,
   })
 
