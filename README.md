@@ -98,7 +98,7 @@ If you skip this step, loading fails with a message asking you to share the shee
 The page works step by step, and each step only appears once the previous one has succeeded.
 
 ```
-Paste Sheet URL → Load Newsletter → Preview → SMTP Login → Test Email → Final Send
+Paste Sheet URL → Load Newsletter → Preview → Login → Test Email → Final Send
 ```
 
 ### Step 1 — Load the newsletter
@@ -113,13 +113,13 @@ If you change the sheet, just click **Load Newsletter** again. Sending always us
 
 ### Step 2 — SMTP login
 
-The **SMTP Login** section appears after the newsletter has loaded. Emails go out through **your own** CIT/LRZ mail account.
+The **Login** section appears after the newsletter has loaded. Emails go out through **your own** CIT/LRZ mail account.
 
 | Field | What to enter |
 |-------|---------------|
 | Email | An email address that belongs to your account, e.g. `max.mustermann@tum.de`. Used as the sender. |
 | Password | Your mail password (for CIT: your CIT password) |
-| SMTP Username (optional) | Only needed if your server doesn't accept the email address as login. For the CIT server, enter your CIT login **without** `@cit.tum.de`, e.g. `musterma`. Leave empty to log in with the email address. |
+| Username (optional) | Only needed if your server doesn't accept the email address as login. For the CIT server, enter your CIT login **without** `@cit.tum.de`, e.g. `musterma`. Leave empty to log in with the email address. |
 
 The app checks your login against the mail server. If it succeeds, you stay logged in for 8 hours or until you click **Log out**.
 
@@ -177,7 +177,7 @@ The HTML uses inline styles, so it displays correctly in Outlook, Thunderbird, A
 |---------|-------------|
 | *Share this Google Sheet with cit-infomail-reader@… as Viewer* | The sheet is not shared with the service account. See [section 2](#2-sharing-the-sheet-with-the-app). |
 | *Unable to parse range* / tab not found | A tab is missing or misspelled. It must be exactly `email` and `content`. |
-| *SMTP login failed* | Wrong password, or your server doesn't accept the email address as login. Fill in **SMTP Username**, e.g. the CIT login **without** `@cit.tum.de`. |
+| *SMTP login failed* | Wrong password, or your server doesn't accept the email address as login. Fill in **Username**, e.g. the CIT login **without** `@cit.tum.de`. |
 | *Sender address rejected: not owned by user* | Your **Email** doesn't belong to your account. Use your official TUM/CIT address. |
 | *Invalid Email address* | One of the test or broadcast addresses is malformed. Separate multiple addresses with `;`. |
 | An entry is missing | Column A (Category) is empty for that row. |

@@ -77,6 +77,18 @@ export function NewsletterPanel({
     }
   }
 
+  async function saveToDrafts() {
+    setSending(true)
+    try {
+      const { response, data } = await postJson("/api/save-draft", { sheetUrl, cutoffDate })
+      alert(response.ok ? `Draft saved to your "${data.mailbox}" folder.` : data.error)
+    } catch (error) {
+      alert((error as Error).message)
+    } finally {
+      setSending(false)
+    }
+  }
+
   async function sendNewsletter() {
     const addresses = finalAddress
       .split(";")
@@ -123,12 +135,24 @@ export function NewsletterPanel({
 
       <hr />
 
-      <h3>SMTP Login</h3>
+      <h3>Login</h3>
 
       <SmtpLogin user={smtpUser} onChange={onSmtpUserChange} />
 
       {loggedIn && (
         <>
+          <hr />
+
+          <h3>Save as Draft</h3>
+
+          <p>
+            Save the generated Email to the Drafts folder of your mailbox using your login above.
+          </p>
+
+          <button type="button" onClick={saveToDrafts} disabled={sending}>
+            Save to Drafts
+          </button>
+
           <hr />
 
           <h3>Test Email</h3>
