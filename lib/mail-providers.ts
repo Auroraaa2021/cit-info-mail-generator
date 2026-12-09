@@ -1,5 +1,5 @@
 export const MAIL_PROVIDERS = [
-  { id: "tum-exchange", label: "TUM Exchange", imapHost: "xmail.tum.mwn.de", imapPort: 993 },
+  { id: "tum-exchange", label: "TUM Exchange", imapHost: "xmail.mwn.de", imapPort: 993 },
   { id: "cit", label: "CIT Mail", imapHost: "mail.cit.tum.de", imapPort: 993 },
   { id: "math", label: "Mathematics Mail", imapHost: "mail.ma.tum.de", imapPort: 993 },
   { id: "other", label: "Other mail service", imapHost: "", imapPort: 993 },
