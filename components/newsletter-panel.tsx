@@ -154,7 +154,7 @@ export function NewsletterPanel({
 
       <hr />
 
-      <h3>SMTP Login</h3>
+      <h3>Login</h3>
 
       <SmtpLogin user={smtpUser} onChange={onSmtpUserChange} />
 

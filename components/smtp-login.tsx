@@ -80,7 +80,7 @@ export function SmtpLogin({ user, onChange }: { user: string | null; onChange: (
         onChange={(event) => setPassword(event.target.value)}
       />
 
-      <label htmlFor="smtpUser">SMTP Username (optional)</label>
+      <label htmlFor="smtpUser">Username (optional)</label>
       <input
         id="smtpUser"
         autoComplete="username"
