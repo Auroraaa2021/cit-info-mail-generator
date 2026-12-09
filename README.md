@@ -1,6 +1,6 @@
 # CIT Info-Mail Generator
 
-A web app that turns a Google Sheet into a formatted CIT Info-Mail newsletter. You can preview it, download it as HTML, send a test, and then send it to a central mailing list address (which broadcasts it to everyone) through your own CIT/LRZ mail account.
+A web app that turns a Google Sheet into a formatted CIT Info-Mail newsletter. You can preview it, download it as HTML, save it to your mailbox's Drafts folder, send a test, and then send it to a central mailing list address (which broadcasts it to everyone) through your own CIT/LRZ mail account.
 
 ---
 
@@ -98,7 +98,7 @@ If you skip this step, loading fails with a message asking you to share the shee
 The page works step by step, and each step only appears once the previous one has succeeded.
 
 ```
-Paste Sheet URL → Load Newsletter → Preview → Login → Test Email → Final Send
+Paste Sheet URL → Load Newsletter → Preview → Login → Save as Draft (optional) → Test Email → Final Send
 ```
 
 ### Step 1 — Load the newsletter
@@ -111,7 +111,7 @@ Paste Sheet URL → Load Newsletter → Preview → Login → Test Email → Fin
 
 If you change the sheet, just click **Load Newsletter** again. Sending always uses the latest version of the sheet.
 
-### Step 2 — SMTP login
+### Step 2 — Login
 
 The **Login** section appears after the newsletter has loaded. Emails go out through **your own** CIT/LRZ mail account.
 
@@ -127,7 +127,23 @@ The app checks your login against the mail server. If it succeeds, you stay logg
 
 For more on your CIT mail account (login, password, addresses), see the [CIT-Mail documentation](https://wiki.ito.cit.tum.de/bin/view/CIT/ITO/Docs/Services/E-Mail/CIT-Mail/?language=de).
 
-### Step 3 — Send a test email
+### Step 3 — Save as draft (optional)
+
+1. The **Save as Draft** section appears after a successful login, above **Test Email**.
+2. Click **Save to Drafts**. The app loads the latest version of the sheet and saves the newsletter to the **Drafts** folder of your mailbox via IMAP.
+3. The draft has the spreadsheet title as subject, the full newsletter as body, and **no recipients**. Open it in your mail client (e.g. Outlook, Thunderbird or webmail), add recipients or edit it, and send it from there if you prefer.
+
+The draft uses the same username and password as the **Login** step, so you don't need to enter anything else. The app connects to the LRZ mail server:
+
+| Setting | Value |
+|---------|-------|
+| Server | `xmail.mwn.de` |
+| Port / security | IMAP `993` over TLS |
+| Authentication | Password (normal) |
+
+The app looks for the mailbox's special Drafts folder first, then a folder named `Drafts` or `Entwürfe`. For the official IMAP settings, see the LRZ page [Mailservice für Beschäftigte und Studierende der TU München](https://doku.lrz.de/mailservice-fuer-beschaeftigte-und-studierende-der-tu-muenchen-4427202.html).
+
+### Step 4 — Send a test email
 
 1. The **Test Email** section appears after a successful login.
 2. Enter one address, or several separated by `;`, e.g. `max.mustermann@tum.de; colleague@tum.de`. The limit is 20.
@@ -135,7 +151,7 @@ For more on your CIT mail account (login, password, addresses), see the [CIT-Mai
 4. Every address receives the newsletter with the subject `[TEST] <title>`.
 5. Check the email in your mail client: layout, links, dates and the table of contents.
 
-### Step 4 — Final send
+### Step 5 — Final send
 
 1. In the **Final Send** section, enter the **central mailing list address**, e.g. `mailing-list@tum.de`. The mailing list then broadcasts the newsletter to all its members. You can also enter several addresses (up to 20) separated by `;`, e.g. `mailing-list@tum.de; addr1@tum.de; addr2@tum.de`.
 2. Click **Send Newsletter**.
@@ -165,7 +181,7 @@ The HTML uses inline styles, so it displays correctly in Outlook, Thunderbird, A
 ## 5. Security and privacy
 
 - **Google access is read-only.** The service account can only read sheets that were shared with it explicitly.
-- **SMTP credentials are never saved on the server.** After a successful login they are encrypted (AES-256-GCM) and kept in an HTTP-only, secure cookie in your browser. The cookie expires after 8 hours, and **Log out** deletes it right away.
+- **Login credentials are never saved on the server.** After a successful login they are encrypted (AES-256-GCM) and kept in an HTTP-only, secure cookie in your browser. The cookie expires after 8 hours, and **Log out** deletes it right away. The same credentials are used for SMTP sending and for saving drafts via IMAP, and both connections use TLS.
 - Each user sends from their own account, so mails come from you and not from a shared address.
 - No recipient list is stored in the app or the sheet. The newsletter only goes to the addresses you type in.
 
@@ -178,6 +194,7 @@ The HTML uses inline styles, so it displays correctly in Outlook, Thunderbird, A
 | *Share this Google Sheet with cit-infomail-reader@… as Viewer* | The sheet is not shared with the service account. See [section 2](#2-sharing-the-sheet-with-the-app). |
 | *Unable to parse range* / tab not found | A tab is missing or misspelled. It must be exactly `email` and `content`. |
 | *SMTP login failed* | Wrong password, or your server doesn't accept the email address as login. Fill in **Username**, e.g. the CIT login **without** `@cit.tum.de`. |
+| *Could not save the draft via IMAP (xmail.mwn.de:993)* | The mail server rejected your login for IMAP. Check your username and password, or log out and log in again with your **Username** filled in. See the [LRZ mail settings](https://doku.lrz.de/mailservice-fuer-beschaeftigte-und-studierende-der-tu-muenchen-4427202.html). |
 | *Sender address rejected: not owned by user* | Your **Email** doesn't belong to your account. Use your official TUM/CIT address. |
 | *Invalid Email address* | One of the test or broadcast addresses is malformed. Separate multiple addresses with `;`. |
 | An entry is missing | Column A (Category) is empty for that row. |
@@ -187,7 +204,7 @@ The HTML uses inline styles, so it displays correctly in Outlook, Thunderbird, A
 
 ## 7. For developers
 
-Built with Next.js (App Router), `@googleapis/sheets` and `nodemailer`.
+Built with Next.js (App Router), `@googleapis/sheets`, `nodemailer` and `imapflow`.
 
 ### Project structure
 
@@ -198,9 +215,11 @@ Built with Next.js (App Router), `@googleapis/sheets` and `nodemailer`.
 | `components/smtp-login.tsx` | SMTP login form |
 | `lib/newsletter.ts` | Reads the sheet (with formatting), sorts entries, builds the email HTML |
 | `lib/mailer.ts` | SMTP transport, login check and sending |
+| `lib/imap.ts` | IMAP connection, Drafts folder lookup and saving the draft |
 | `lib/smtp-session.ts` | Encrypted session cookie for SMTP credentials |
 | `app/api/load` | `POST` → loads and renders the newsletter |
 | `app/api/login` | `POST` → checks the SMTP login and sets the session · `DELETE` → logs out |
+| `app/api/save-draft` | `POST` → saves the newsletter (no recipients) to the Drafts folder via IMAP |
 | `app/api/send-test` | `POST` → sends a test email to the given addresses |
 | `app/api/send` | `POST` → sends the newsletter to the central broadcast address |
 
@@ -213,6 +232,8 @@ Built with Next.js (App Router), `@googleapis/sheets` and `nodemailer`.
 | `SMTP_HOST` | SMTP server, e.g. `postout.lrz.de` |
 | `SMTP_PORT` | Optional, default `465` |
 | `SMTP_SECURE` | Optional, default `true` |
+| `IMAP_HOST` | Optional, default `xmail.mwn.de` ([LRZ settings](https://doku.lrz.de/mailservice-fuer-beschaeftigte-und-studierende-der-tu-muenchen-4427202.html)) |
+| `IMAP_PORT` | Optional, default `993` (TLS) |
 | `SESSION_SECRET` | Random string used to encrypt the SMTP session cookie |
 
 You can use `GOOGLE_SERVICE_ACCOUNT_JSON` (the full JSON) or `GOOGLE_APPLICATION_CREDENTIALS` (a key file path) instead of the two Google variables.
