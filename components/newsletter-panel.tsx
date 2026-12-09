@@ -146,8 +146,7 @@ export function NewsletterPanel({
           <h3>Save as Draft</h3>
 
           <p>
-            Save the generated Email to the Drafts folder of your mailbox using your login above. Recipients are
-            left blank.
+            Save the generated Email to the Drafts folder of your mailbox using your login above.
           </p>
 
           <button type="button" onClick={saveToDrafts} disabled={sending}>
