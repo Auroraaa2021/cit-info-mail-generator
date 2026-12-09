@@ -28,7 +28,7 @@ export async function POST(request: Request) {
     } catch (error) {
       console.error(error)
       return Response.json(
-        { error: `Could not save the draft via IMAP (${IMAP_HOST}:993). Check that your login username and password are valid for this mailbox.` },
+        { error: `Could not save the draft via IMAP (${credentials.imapHost || IMAP_HOST}:${credentials.imapPort || 993}). Check that your login username and password are valid for this mailbox.` },
         { status: 502 },
       )
     }

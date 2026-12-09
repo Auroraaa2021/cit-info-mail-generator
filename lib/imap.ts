@@ -51,8 +51,8 @@ export async function saveDraft({
   recipients?: string[]
 }) {
   const client = new ImapFlow({
-    host: IMAP_HOST,
-    port: IMAP_PORT,
+    host: credentials.imapHost || IMAP_HOST,
+    port: credentials.imapPort || IMAP_PORT,
     secure: true,
     auth: { user: imapAuth.user, pass: imapAuth.pass },
     logger: false,

@@ -1,8 +1,12 @@
 "use client"
 
 import { useState, type FormEvent } from "react"
+import { MAIL_PROVIDERS, type MailProviderId } from "@/lib/mail-providers"
 
 export function SmtpLogin({ user, onChange }: { user: string | null; onChange: (user: string | null) => void }) {
+  const [provider, setProvider] = useState<MailProviderId>("tum-exchange")
+  const [imapHost, setImapHost] = useState("")
+  const [imapPort, setImapPort] = useState("993")
   const [username, setUsername] = useState("")
   const [password, setPassword] = useState("")
   const [sender, setSender] = useState("")
@@ -15,6 +19,10 @@ export function SmtpLogin({ user, onChange }: { user: string | null; onChange: (
       setError("Bitte E-Mail-Adresse und Passwort eingeben.")
       return
     }
+    if (provider === "other" && (!imapHost.trim() || !imapPort)) {
+      setError("Please enter an IMAP server and port.")
+      return
+    }
 
     setBusy(true)
     setError("")
@@ -22,7 +30,14 @@ export function SmtpLogin({ user, onChange }: { user: string | null; onChange: (
       const response = await fetch("/api/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ user: username.trim(), pass: password, from: sender.trim() }),
+        body: JSON.stringify({
+          user: username.trim(),
+          pass: password,
+          from: sender.trim(),
+          provider,
+          imapHost: imapHost.trim(),
+          imapPort: Number(imapPort),
+        }),
       })
       const data = await response.json()
       if (!response.ok) throw new Error(data.error)
@@ -60,6 +75,48 @@ export function SmtpLogin({ user, onChange }: { user: string | null; onChange: (
 
   return (
     <form onSubmit={login}>
+      <label htmlFor="mailProvider">Email Configuration</label>
+      <select
+        id="mailProvider"
+        value={provider}
+        onChange={(event) => setProvider(event.target.value as MailProviderId)}
+      >
+        {MAIL_PROVIDERS.map((entry) => (
+          <option key={entry.id} value={entry.id}>
+            {entry.id === "other" ? entry.label : `${entry.label} (${entry.imapHost})`}
+          </option>
+        ))}
+      </select>
+
+      {provider === "other" && (
+        <div className="imap-custom">
+          <div>
+            <label htmlFor="imapHost">IMAP Server</label>
+            <input
+              id="imapHost"
+              required
+              autoComplete="off"
+              placeholder="e.g. imap.example.com"
+              value={imapHost}
+              onChange={(event) => setImapHost(event.target.value)}
+            />
+          </div>
+          <div>
+            <label htmlFor="imapPort">IMAP Port</label>
+            <input
+              id="imapPort"
+              type="number"
+              required
+              min={1}
+              max={65535}
+              inputMode="numeric"
+              value={imapPort}
+              onChange={(event) => setImapPort(event.target.value)}
+            />
+          </div>
+        </div>
+      )}
+
       <label htmlFor="smtpSender">Email</label>
       <input
         id="smtpSender"
