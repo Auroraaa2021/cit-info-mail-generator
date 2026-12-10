@@ -3,6 +3,15 @@ import nodemailer from "nodemailer"
 import type { SmtpCredentials } from "@/lib/smtp-session"
 
 function getMailer(credentials: SmtpCredentials) {
+  if (credentials.smtpHost) {
+    return nodemailer.createTransport({
+      host: credentials.smtpHost,
+      port: credentials.smtpPort ?? 465,
+      secure: credentials.smtpSecure ?? true,
+      auth: { user: credentials.user, pass: credentials.pass },
+    })
+  }
+
   return nodemailer.createTransport({
     host: process.env.SMTP_HOST,
     port: Number(process.env.SMTP_PORT || 465),

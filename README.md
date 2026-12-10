@@ -125,12 +125,14 @@ The **Login** section appears after the newsletter has loaded. Emails go out thr
 
 Available email configurations:
 
-| Configuration | IMAP server | Port |
-|---------------|-------------|------|
-| TUM Exchange (default) | `xmail.mwn.de` | `993` (TLS) |
-| CIT Mail | `mail.cit.tum.de` | `993` (TLS) |
-| Mathematics Mail | `mail.ma.tum.de` | `993` (TLS) |
-| Other mail service | entered by you | entered by you (TLS) |
+| Configuration | Auto-selected for | IMAP server | SMTP server |
+|---------------|-------------------|-------------|-------------|
+| TUM Exchange (default) | `@tum.de`, `@mytum.de` | `xmail.mwn.de:993` (TLS) | `SMTP_HOST` |
+| CIT Mail | `@cit.tum.de`, `@in.tum.de` | `mail.cit.tum.de:993` (TLS) | `SMTP_HOST` |
+| Mathematics Mail | `@ma.tum.de` | `mail.ma.tum.de:993` (TLS) | `mail.ma.tum.de:465` (TLS) |
+| Other mail service | — | entered by you (TLS) | `SMTP_HOST` |
+
+When you type your email address, the matching configuration is selected automatically. You can still change it manually afterwards.
 
 The app checks your login against the mail server. If it succeeds, you stay logged in for 8 hours or until you click **Log out**.
 

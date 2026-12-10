@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, type FormEvent } from "react"
-import { MAIL_PROVIDERS, type MailProviderId } from "@/lib/mail-providers"
+import { MAIL_PROVIDERS, detectProviderFromEmail, type MailProviderId } from "@/lib/mail-providers"
 
 export function SmtpLogin({ user, onChange }: { user: string | null; onChange: (user: string | null) => void }) {
   const [provider, setProvider] = useState<MailProviderId>("tum-exchange")
@@ -124,7 +124,11 @@ export function SmtpLogin({ user, onChange }: { user: string | null; onChange: (
         autoComplete="email"
         placeholder="Your email address, e.g. max.mustermann@tum.de"
         value={sender}
-        onChange={(event) => setSender(event.target.value)}
+        onChange={(event) => {
+          setSender(event.target.value)
+          const detected = detectProviderFromEmail(event.target.value)
+          if (detected) setProvider(detected)
+        }}
       />
 
       <label htmlFor="smtpPassword">Password</label>
