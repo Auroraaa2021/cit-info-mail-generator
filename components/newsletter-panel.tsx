@@ -90,35 +90,6 @@ export function NewsletterPanel({
     }
   }
 
-  async function openInMailApp() {
-    const plainText = new DOMParser().parseFromString(newsletter.html, "text/html").body.innerText
-
-    let copied = false
-    try {
-      await navigator.clipboard.write([
-        new ClipboardItem({
-          "text/html": new Blob([newsletter.html], { type: "text/html" }),
-          "text/plain": new Blob([plainText], { type: "text/plain" }),
-        }),
-      ])
-      copied = true
-    } catch {
-      copied = false
-    }
-
-    const link = document.createElement("a")
-    link.href = "mailto:?subject=" + encodeURIComponent(newsletter.title)
-    document.body.appendChild(link)
-    link.click()
-    document.body.removeChild(link)
-
-    alert(
-      copied
-        ? "A new Email window is opening in your mail app.\n\nThe formatted newsletter is on your clipboard: click into the message body and press Ctrl+V (Cmd+V on Mac) to paste it."
-        : "A new Email window is opening, but the newsletter could not be copied to your clipboard. Use \"Download Draft (.eml)\" instead.",
-    )
-  }
-
   function downloadEmlDraft() {
     const eml = buildDraftEml({ subject: newsletter.title, html: newsletter.html })
     const blob = new Blob([eml], { type: "message/rfc822" })
@@ -180,17 +151,13 @@ export function NewsletterPanel({
 
       <hr />
 
-      <h3>Open in Mail App</h3>
+      <h3>Download Draft</h3>
 
       <p>
-        No login needed. Opens a new Email in your default mail app with the subject filled in and copies the
-        formatted newsletter to your clipboard. Paste it into the message body, add recipients, and send it from
-        your own account.
+        No login needed. Downloads the newsletter as an .eml file. Open it in your mail app, then use Send Again
+        (Apple Mail) or Forward to edit, add recipients, and send it from your own account.
       </p>
 
-      <button type="button" onClick={openInMailApp}>
-        Open in Mail App
-      </button>{" "}
       <button type="button" onClick={downloadEmlDraft}>
         Download Draft (.eml)
       </button>
