@@ -501,14 +501,10 @@ function buildInfoMailHtml({
 
   html += `
   <div style="margin-bottom:30px;">
-    <div style="
+    <div id="content-overview" style="
       font-weight:bold;
       margin-bottom:16px;
-    "><a
-        name="content-overview"
-        id="content-overview"
-        style="color:inherit; text-decoration:none;"
-      >Content</a></div>
+    ">Content</div>
 `
 
   categoryOrder.forEach((category) => {
@@ -565,16 +561,12 @@ function buildInfoMailHtml({
           margin:0 16px 30px 16px;
         "
       >
-        <div style="
+        <div id="${entry.id}" style="
           color:#00205b;
           font-size:19px;
           font-weight:bold;
           margin-bottom:10px;
-        "><a
-            name="${entry.id}"
-            id="${entry.id}"
-            style="color:#00205b; text-decoration:none;"
-          >${escapeHtml(entry.title)}</a></div>
+        ">${escapeHtml(entry.title)}</div>
 
         ${buildEntryMetaHtml(entry)}
 
