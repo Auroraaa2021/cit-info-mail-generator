@@ -23,6 +23,7 @@ export function buildDraftEml({ subject, html }: { subject: string; html: string
     `Subject: ${encodeHeader(subject)}`,
     // Tells Outlook and Apple Mail to open the file as an editable, unsent draft.
     "X-Unsent: 1",
+  "X-Uniform-Type-Identifier: com.apple.mail-draft",
     "MIME-Version: 1.0",
     `Content-Type: multipart/alternative; boundary="${boundary}"`,
     "",
