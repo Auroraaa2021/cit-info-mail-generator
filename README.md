@@ -136,18 +136,16 @@ The **Login** section appears after the newsletter has loaded. Emails go out thr
 | IMAP Server / Port | Only shown for **Other mail service**. Both are required, e.g. `imap.example.com` and `993`. |
 | Email | An email address that belongs to your account, e.g. `max.mustermann@tum.de`. Used as the sender. |
 | Password | Your mail password (for CIT: your CIT password) |
-| Username (optional) | Only if different from your mail address, e.g. `musterma` (your CIT login **without** `@cit.tum.de`). If left empty, the email address is used as login. |
+| Username (optional) | Only needed if your server doesn't accept the email address as login. For the CIT server, enter your CIT login **without** `@cit.tum.de`, e.g. `musterma`. Leave empty to log in with the email address. |
 
 Available email configurations:
 
-| Configuration | Auto-selected for | IMAP server | SMTP server |
-|---------------|-------------------|-------------|-------------|
-| TUM Exchange (default) | `@tum.de`, `@mytum.de` | `xmail.mwn.de:993` (TLS) | `SMTP_HOST` |
-| CIT Mail | `@cit.tum.de`, `@in.tum.de` | `mail.cit.tum.de:993` (TLS) | `SMTP_HOST` |
-| Mathematics Mail | `@ma.tum.de` | `mail.ma.tum.de:993` (TLS) | `mail.ma.tum.de:465` (TLS) |
-| Other mail service | — | entered by you (TLS) | `SMTP_HOST` |
-
-When you type your email address, the matching configuration is selected automatically. You can still change it manually afterwards.
+| Configuration | IMAP server | Port |
+|---------------|-------------|------|
+| TUM Exchange (default) | `xmail.mwn.de` | `993` (TLS) |
+| CIT Mail | `mail.cit.tum.de` | `993` (TLS) |
+| Mathematics Mail | `mail.ma.tum.de` | `993` (TLS) |
+| Other mail service | entered by you | entered by you (TLS) |
 
 The app checks your login against the mail server. If it succeeds, you stay logged in for 8 hours or until you click **Log out**.
 
