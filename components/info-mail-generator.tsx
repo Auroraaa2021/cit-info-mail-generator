@@ -52,25 +52,6 @@ export function InfoMailGenerator({ initialSmtpUser }: { initialSmtpUser: string
     }
   }
 
-  function downloadHtml() {
-    if (!newsletter) {
-      alert("Please load a newsletter first.")
-      return
-    }
-
-    const blob = new Blob([newsletter.html], { type: "text/html;charset=utf-8" })
-    const url = URL.createObjectURL(blob)
-    const link = document.createElement("a")
-    const safeTitle = newsletter.title.replace(/[/\\:*?"<>|]/g, "-").trim()
-
-    link.href = url
-    link.download = (safeTitle || "CIT Info-Mail") + ".html"
-    document.body.appendChild(link)
-    link.click()
-    document.body.removeChild(link)
-    URL.revokeObjectURL(url)
-  }
-
   return (
     <main className="container">
       <div className="panel">
@@ -109,10 +90,6 @@ export function InfoMailGenerator({ initialSmtpUser }: { initialSmtpUser: string
 
         <button type="button" onClick={loadNewsletter}>
           Load Newsletter
-        </button>
-
-        <button type="button" onClick={downloadHtml} disabled={!newsletter}>
-          Download HTML
         </button>
 
         <div id="status" role="status" aria-live="polite">
