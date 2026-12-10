@@ -156,9 +156,8 @@ export function NewsletterPanel({
       <h3>Download Draft</h3>
 
       <p>
-        No login needed. Use .eml for all mail apps. In Apple Mail, open it, then choose Message → Send Again to
-        edit. Use .emltpl for Outlook on Mac, which opens it directly as an editable new email. Add recipients and
-        send from your own account.
+        Use .eml for all mail apps. In Apple Mail, open it, then choose <strong>Message &gt; Send Again</strong> to
+        edit. Use .emltpl for Outlook on Mac.
       </p>
 
       <div>
