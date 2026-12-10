@@ -2,6 +2,7 @@
 
 import { useState, type SyntheticEvent } from "react"
 import { SmtpLogin } from "@/components/smtp-login"
+import { buildDraftEml } from "@/lib/eml"
 
 export type Newsletter = {
   title: string
@@ -89,6 +90,21 @@ export function NewsletterPanel({
     }
   }
 
+  function downloadEmlDraft() {
+    const eml = buildDraftEml({ subject: newsletter.title, html: newsletter.html })
+    const blob = new Blob([eml], { type: "message/rfc822" })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement("a")
+    const safeTitle = newsletter.title.replace(/[/\\:*?"<>|]/g, "-").trim()
+
+    link.href = url
+    link.download = (safeTitle || "CIT Info-Mail") + ".eml"
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+    URL.revokeObjectURL(url)
+  }
+
   async function sendNewsletter() {
     const addresses = finalAddress
       .split(";")
@@ -132,6 +148,19 @@ export function NewsletterPanel({
       <h3>Preview</h3>
 
       <iframe id="preview" title="Newsletter preview" srcDoc={newsletter.html} onLoad={handlePreviewLoad} />
+
+      <hr />
+
+      <h3>Download Draft</h3>
+
+      <p>
+        No login needed. Downloads the newsletter as an .eml file. Open it in your mail app, then use Send Again
+        (Apple Mail) or Forward to edit, add recipients, and send it from your own account.
+      </p>
+
+      <button type="button" onClick={downloadEmlDraft}>
+        Download Draft (.eml)
+      </button>
 
       <hr />
 
