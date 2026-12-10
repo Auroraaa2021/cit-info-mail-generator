@@ -462,6 +462,7 @@ function buildInfoMailHtml({
 <html>
 <head>
 <meta charset="UTF-8">
+<base href="">
 </head>
 
 <body style="
