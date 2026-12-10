@@ -90,15 +90,17 @@ export function NewsletterPanel({
     }
   }
 
-  function downloadEmlDraft() {
+  // .emltpl is Outlook for Mac's template format; it uses the same MIME content as .eml
+  // but opens directly as an editable new message.
+  function downloadDraft(extension: "eml" | "emltpl") {
     const eml = buildDraftEml({ subject: newsletter.title, html: newsletter.html })
-    const blob = new Blob([eml], { type: "message/rfc822" })
+    const blob = new Blob([eml], { type: extension === "eml" ? "message/rfc822" : "application/octet-stream" })
     const url = URL.createObjectURL(blob)
     const link = document.createElement("a")
     const safeTitle = newsletter.title.replace(/[/\\:*?"<>|]/g, "-").trim()
 
     link.href = url
-    link.download = (safeTitle || "CIT Info-Mail") + ".eml"
+    link.download = (safeTitle || "CIT Info-Mail") + "." + extension
     document.body.appendChild(link)
     link.click()
     document.body.removeChild(link)
@@ -154,13 +156,19 @@ export function NewsletterPanel({
       <h3>Download Draft</h3>
 
       <p>
-        No login needed. Downloads the newsletter as an .eml file. Open it in your mail app, then use Send Again
-        (Apple Mail) or Forward to edit, add recipients, and send it from your own account.
+        No login needed. Use .eml for Apple Mail (open it, then Message → Send Again to edit). Use .emltpl for
+        Outlook on Mac, which opens it directly as an editable new email. Add recipients and send from your own
+        account.
       </p>
 
-      <button type="button" onClick={downloadEmlDraft}>
-        Download Draft (.eml)
-      </button>
+      <div>
+        <button type="button" onClick={() => downloadDraft("eml")}>
+          Download Draft (.eml)
+        </button>
+        <button type="button" onClick={() => downloadDraft("emltpl")}>
+          Download for Outlook Mac (.emltpl)
+        </button>
+      </div>
 
       <hr />
 
