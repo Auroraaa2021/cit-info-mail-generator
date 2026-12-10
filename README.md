@@ -1,6 +1,6 @@
 # CIT Info-Mail Generator
 
-A web app that turns a Google Sheet into a formatted CIT Info-Mail newsletter. You can preview it, download it as HTML, save it to your mailbox's Drafts folder, send a test, and then send it to a central mailing list address (which broadcasts it to everyone) through your own CIT/LRZ mail account.
+A web app that turns a Google Sheet into a formatted CIT Info-Mail newsletter. You can preview it, download it as an editable email draft (no login needed), save it to your mailbox's Drafts folder, send a test, and then send it to a central mailing list address (which broadcasts it to everyone) through your own CIT/LRZ mail account.
 
 ---
 
@@ -98,7 +98,8 @@ If you skip this step, loading fails with a message asking you to share the shee
 The page works step by step, and each step only appears once the previous one has succeeded.
 
 ```
-Paste Sheet URL → Load Newsletter → Preview → Login → Save as Draft (optional) → Test Email → Final Send
+Paste Sheet URL → Load Newsletter → Preview → Download Draft (optional, no login)
+                                                → Login → Save as Draft (optional) → Test Email → Final Send
 ```
 
 ### Step 1 — Load the newsletter
@@ -106,12 +107,26 @@ Paste Sheet URL → Load Newsletter → Preview → Login → Save as Draft (opt
 1. Paste the Google Sheet URL (e.g. `https://docs.google.com/spreadsheets/d/.../edit`) into **Google Sheet URL**.
 2. Optional: tick **Ignore entries with a Date / Deadline before** and pick a date. Entries whose Date and Deadline both fall before that date (i.e. their latest date is earlier than the chosen day) are left out of the preview, the test email and the final send. Entries with both Date and Deadline blank are always kept.
 3. Click **Load Newsletter**.
-3. The app reads both tabs and builds the email. It then shows the title, the number of categories and entries, and a live **Preview**.
-4. Optional: click **Download HTML** to save the generated email as an `.html` file.
+4. The app reads both tabs and builds the email. It then shows the title, the number of categories and entries, and a live **Preview**.
 
 If you change the sheet, just click **Load Newsletter** again. Sending always uses the latest version of the sheet.
 
-### Step 2 — Login
+### Step 2 — Download draft (optional, no login)
+
+The **Download Draft** section appears below the preview. Use it to open the newsletter in your own mail program and send it from there, without logging in to this app.
+
+| Button | Use with |
+|--------|----------|
+| **Download Draft (.eml)** | Any mail program except Apple Mail, on Windows, Linux or other systems (e.g. Outlook for Windows, Thunderbird). |
+| **Download for Outlook Mac (.emltpl)** | **Outlook for Mac.** It opens directly as an editable new email. |
+
+1. Click the button for your mail program. The file is named after the spreadsheet title.
+2. Open the downloaded file. It contains the subject and the full newsletter, with **no recipients**.
+3. Add recipients, edit if needed, and send it from your own account.
+
+> **Do not use Apple Mail.** Opening the file in Apple Mail shows it read-only, and editing it requires **Message → Send Again**. Send Again rewrites the table-of-contents jump links to `x-msg://…` links, so they no longer work for recipients, who get the error *"No application set to open the URL x-msg://…"*. Several workarounds were tested (named and `id` anchors, non-empty anchors, `Content-Location`, `<base href>`, the Apple draft header); none of them stop the rewrite. On macOS, use the `.emltpl` file with Outlook for Mac instead.
+
+### Step 3 — Login
 
 The **Login** section appears after the newsletter has loaded. Emails go out through **your own** CIT/LRZ mail account.
 
@@ -121,7 +136,7 @@ The **Login** section appears after the newsletter has loaded. Emails go out thr
 | IMAP Server / Port | Only shown for **Other mail service**. Both are required, e.g. `imap.example.com` and `993`. |
 | Email | An email address that belongs to your account, e.g. `max.mustermann@tum.de`. Used as the sender. |
 | Password | Your mail password (for CIT: your CIT password) |
-| Username (optional) | Only needed if your server doesn't accept the email address as login. For the CIT server, enter your CIT login **without** `@cit.tum.de`, e.g. `musterma`. Leave empty to log in with the email address. |
+| Username (optional) | Only if different from your mail address, e.g. `musterma` (your CIT login **without** `@cit.tum.de`). If left empty, the email address is used as login. |
 
 Available email configurations:
 
@@ -140,7 +155,7 @@ The app checks your login against the mail server. If it succeeds, you stay logg
 
 For more on your CIT mail account (login, password, addresses), see the [CIT-Mail documentation](https://wiki.ito.cit.tum.de/bin/view/CIT/ITO/Docs/Services/E-Mail/CIT-Mail/?language=de).
 
-### Step 3 — Save as draft (optional)
+### Step 4 — Save as draft (optional)
 
 1. The **Save as Draft** section appears after a successful login, above **Test Email**.
 2. Click **Save to Drafts**. The app loads the latest version of the sheet and saves the newsletter to the **Drafts** folder of your mailbox via IMAP.
@@ -150,7 +165,7 @@ The draft uses the same username and password as the **Login** step, so you don'
 
 The app looks for the mailbox's special Drafts folder first, then a folder named `Drafts` or `Entwürfe`. For the official IMAP settings, see the LRZ page [Mailservice für Beschäftigte und Studierende der TU München](https://doku.lrz.de/mailservice-fuer-beschaeftigte-und-studierende-der-tu-muenchen-4427202.html).
 
-### Step 4 — Send a test email
+### Step 5 — Send a test email
 
 1. The **Test Email** section appears after a successful login.
 2. Enter one address, or several separated by `;`, e.g. `max.mustermann@tum.de; colleague@tum.de`. The limit is 20.
@@ -158,7 +173,7 @@ The app looks for the mailbox's special Drafts folder first, then a folder named
 4. Every address receives the newsletter with the subject `[TEST] <title>`.
 5. Check the email in your mail client: layout, links, dates and the table of contents.
 
-### Step 5 — Final send
+### Step 6 — Final send
 
 1. In the **Final Send** section, enter the **central mailing list address**, e.g. `mailing-list@tum.de`. The mailing list then broadcasts the newsletter to all its members. You can also enter several addresses (up to 20) separated by `;`, e.g. `mailing-list@tum.de; addr1@tum.de; addr2@tum.de`.
 2. Click **Send Newsletter**.
@@ -174,14 +189,14 @@ The app looks for the mailbox's special Drafts folder first, then a folder named
 
 1. **Heading**: the spreadsheet title
 2. **Introduction**: from `email!A1`
-3. **Content**: a clickable table of contents, grouped by category, listing every entry title
+3. **Content**: a clickable table of contents, grouped by category, listing every entry title. Each link jumps to its entry; the jump targets are the visible entry titles and the "Content" heading (`<a name id>` wrapped around the text)
 4. **Sections**: one per category, each containing its sorted entries:
    - **Title**
    - **Date: …** and **Deadline: …** in bold, only when filled in, shown above the description with the same line spacing
    - Description
    - **Weblink: …** with the content of column E, shown after the description, only when column E is filled in
 
-The HTML uses inline styles, so it displays correctly in Outlook, Thunderbird, Apple Mail and webmail clients.
+The HTML uses inline styles, so it displays correctly in Outlook, Thunderbird, Apple Mail and webmail clients. Recipients reading the mail in Apple Mail can use the jump links normally. Only re-sending a downloaded draft through Apple Mail's **Send Again** breaks them (see [Step 2](#step-2--download-draft-optional-no-login)).
 
 ---
 
@@ -204,6 +219,7 @@ The HTML uses inline styles, so it displays correctly in Outlook, Thunderbird, A
 | *Could not save the draft via IMAP (server:port)* | The mail server rejected your login for IMAP. Check that the **Email configuration** matches your mailbox and that your username and password are correct, or log out and log in again with your **Username** filled in. See the [LRZ mail settings](https://doku.lrz.de/mailservice-fuer-beschaeftigte-und-studierende-der-tu-muenchen-4427202.html). |
 | *Sender address rejected: not owned by user* | Your **Email** doesn't belong to your account. Use your official TUM/CIT address. |
 | *Invalid Email address* | One of the test or broadcast addresses is malformed. Separate multiple addresses with `;`. |
+| *No application set to open the URL x-msg://…* (for recipients) | The newsletter was re-sent from Apple Mail with **Send Again**, which breaks the jump links. Use the `.emltpl` file with Outlook for Mac, or send through the app after logging in. |
 | An entry is missing | Column A (Category) is empty for that row. |
 | Sorting looks wrong | Write dates as `DD.MM.YYYY`. Text such as `TBA` counts as no date and goes to the bottom. |
 
@@ -217,12 +233,13 @@ Built with Next.js (App Router), `@googleapis/sheets`, `nodemailer` and `imapflo
 
 | Path | Purpose |
 |------|---------|
-| `components/info-mail-generator.tsx` | Main page: sheet URL input, load and download |
-| `components/newsletter-panel.tsx` | Summary, preview, test email and final send |
+| `components/info-mail-generator.tsx` | Main page: sheet URL input and load |
+| `components/newsletter-panel.tsx` | Summary, preview, draft download (`.eml` / `.emltpl`), save as draft, test email and final send |
 | `components/smtp-login.tsx` | SMTP login form |
 | `lib/newsletter.ts` | Reads the sheet (with formatting), sorts entries, builds the email HTML |
 | `lib/mailer.ts` | SMTP transport, login check and sending |
 | `lib/mail-providers.ts` | Email configurations (IMAP servers) and validation of custom servers |
+| `lib/eml.ts` | Builds the downloadable draft in the browser: MIME message with no recipients, `X-Unsent: 1`, base64 HTML part. The same content is saved as `.eml` or `.emltpl` |
 | `lib/imap.ts` | IMAP connection, Drafts folder lookup and saving the draft |
 | `lib/smtp-session.ts` | Encrypted session cookie for SMTP credentials |
 | `app/api/load` | `POST` → loads and renders the newsletter |
