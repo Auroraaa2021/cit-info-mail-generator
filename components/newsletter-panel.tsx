@@ -156,8 +156,8 @@ export function NewsletterPanel({
       <h3>Download Draft</h3>
 
       <p>
-        Use .eml for all mail apps. In Apple Mail, open it, then choose <strong>Message &gt; Send Again</strong> to
-        edit. Use .emltpl for Outlook on Mac.
+        On macOS, use .emltpl with Outlook for Mac. Use .eml on all other systems. Do not use Apple Mail, as the
+        content links do not work there.
       </p>
 
       <div>
