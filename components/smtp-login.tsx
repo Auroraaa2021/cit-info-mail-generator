@@ -145,14 +145,10 @@ export function SmtpLogin({ user, onChange }: { user: string | null; onChange: (
       <input
         id="smtpUser"
         autoComplete="username"
-        placeholder="Only if different from your email, e.g. CIT login musterma"
-        aria-describedby="smtpUserHint"
+        placeholder="Only if different from your mail, e.g. musterma without @cit.tum.de"
         value={username}
         onChange={(event) => setUsername(event.target.value)}
       />
-      <p id="smtpUserHint">
-        Leave empty to log in with your email address. For the CIT server, enter your CIT login without @cit.tum.de.
-      </p>
 
       <button type="submit" disabled={busy}>
         {busy ? "Logging in..." : "Log In"}
