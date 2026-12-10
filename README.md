@@ -136,7 +136,7 @@ The **Login** section appears after the newsletter has loaded. Emails go out thr
 | IMAP Server / Port | Only shown for **Other mail service**. Both are required, e.g. `imap.example.com` and `993`. |
 | Email | An email address that belongs to your account, e.g. `max.mustermann@tum.de`. Used as the sender. |
 | Password | Your mail password (for CIT: your CIT password) |
-| Username (optional) | Only needed if your server doesn't accept the email address as login. For the CIT server, enter your CIT login **without** `@cit.tum.de`, e.g. `musterma`. Leave empty to log in with the email address. |
+| Username (optional) | Only if different from your mail address, e.g. `musterma` (your CIT login **without** `@cit.tum.de`). If left empty, the email address is used as login. |
 
 Available email configurations:
 
