@@ -2,7 +2,16 @@ import "server-only"
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from "node:crypto"
 import { cookies } from "next/headers"
 
-export type SmtpCredentials = { user: string; pass: string; from: string; imapHost?: string; imapPort?: number }
+export type SmtpCredentials = {
+  user: string
+  pass: string
+  from: string
+  imapHost?: string
+  imapPort?: number
+  smtpHost?: string
+  smtpPort?: number
+  smtpSecure?: boolean
+}
 
 const COOKIE_NAME = "smtp_session"
 const MAX_AGE_SECONDS = 60 * 60 * 8
