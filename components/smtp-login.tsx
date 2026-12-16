@@ -75,6 +75,35 @@ export function SmtpLogin({ user, onChange }: { user: string | null; onChange: (
 
   return (
     <form onSubmit={login}>
+      <label htmlFor="smtpSender">Email</label>
+      <input
+        id="smtpSender"
+        type="email"
+        autoComplete="email"
+        placeholder="Your email address, e.g. max.mustermann@tum.de"
+        value={sender}
+        onChange={(event) => setSender(event.target.value)}
+      />
+
+      <label htmlFor="smtpPassword">Password</label>
+      <input
+        id="smtpPassword"
+        type="password"
+        autoComplete="current-password"
+        placeholder="Your mail password"
+        value={password}
+        onChange={(event) => setPassword(event.target.value)}
+      />
+
+      <label htmlFor="smtpUser">Username (optional)</label>
+      <input
+        id="smtpUser"
+        autoComplete="username"
+        placeholder="Only if different from your mail, e.g. musterma without @cit.tum.de"
+        value={username}
+        onChange={(event) => setUsername(event.target.value)}
+      />
+
       <label htmlFor="mailProvider">Email Configuration</label>
       <select
         id="mailProvider"
@@ -116,35 +145,6 @@ export function SmtpLogin({ user, onChange }: { user: string | null; onChange: (
           </div>
         </div>
       )}
-
-      <label htmlFor="smtpSender">Email</label>
-      <input
-        id="smtpSender"
-        type="email"
-        autoComplete="email"
-        placeholder="Your email address, e.g. max.mustermann@tum.de"
-        value={sender}
-        onChange={(event) => setSender(event.target.value)}
-      />
-
-      <label htmlFor="smtpPassword">Password</label>
-      <input
-        id="smtpPassword"
-        type="password"
-        autoComplete="current-password"
-        placeholder="Your mail password"
-        value={password}
-        onChange={(event) => setPassword(event.target.value)}
-      />
-
-      <label htmlFor="smtpUser">Username (optional)</label>
-      <input
-        id="smtpUser"
-        autoComplete="username"
-        placeholder="Only if different from your mail, e.g. musterma without @cit.tum.de"
-        value={username}
-        onChange={(event) => setUsername(event.target.value)}
-      />
 
       <button type="submit" disabled={busy}>
         {busy ? "Logging in..." : "Log In"}
