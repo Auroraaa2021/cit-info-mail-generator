@@ -7,6 +7,7 @@ export const IMAP_PROVIDERS = [
 
 export const SMTP_PROVIDERS = [
   { id: "lrz", label: "TUM / LRZ", host: "postout.lrz.de", port: 465 },
+  { id: "cit", label: "CIT Mail", host: "mail.cit.tum.de", port: 465 },
   { id: "other", label: "Other SMTP server", host: "", port: 587 },
 ] as const
 
